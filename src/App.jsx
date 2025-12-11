@@ -67,11 +67,11 @@ const DashboardInteractive = () => {
       {/* --- HEADER --- */}
       <div className="flex justify-between items-start mb-8">
         <div className="w-full text-center relative">
-          <h1 className="text-orange-500 font-bold text-2xl tracking-wider flex justify-center items-center gap-2">
+          <h1 className="text-orange-500 font-bold text-2xl md:text-4xl tracking-wider flex justify-center items-center gap-2">
             <span className="w-3 h-3 bg-orange-500 rounded-full inline-block animate-pulse"></span>
             SUNPOWER CAPITAL
           </h1>
-          <p className={`${subText} text-sm mt-1`}>
+          <p className={`${subText} text-sm md:text-base mt-1`}>
             Tablero de Control Interactivo - Indicadores Clave de Desempeño
           </p>
           <div className="h-0.5 w-full max-w-4xl mx-auto bg-gradient-to-r from-blue-500 via-purple-500 to-blue-500 mt-4 opacity-50"></div>
