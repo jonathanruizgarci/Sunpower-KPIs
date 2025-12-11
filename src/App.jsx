@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Clock, CheckCircle, Wrench, Activity, 
-  ArrowDown, PlusCircle, Sun, Moon, X, Save 
+  ArrowDown, PlusCircle, Sun, Moon, X, Save, Menu
 } from 'lucide-react';
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area 
@@ -23,6 +23,7 @@ const DashboardInteractive = () => {
   const [darkMode, setDarkMode] = useState(true);
   const [data, setData] = useState(initialData);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   
   // Estado para el formulario de nuevo KPI
   const [newEntry, setNewEntry] = useState({
@@ -65,20 +66,26 @@ const DashboardInteractive = () => {
     <div className={`min-h-screen ${bgMain} ${textMain} p-4 md:p-8 font-sans transition-colors duration-300 relative`}>
       
       {/* --- HEADER --- */}
-      <div className="flex justify-between items-start mb-8">
-        <div className="w-full text-center relative">
-          <h1 className="text-orange-500 font-bold text-2xl md:text-4xl tracking-wider flex justify-center items-center gap-2">
+      <div className="flex justify-between items-center mb-8">
+        <div className="w-full text-center relative md:text-left">
+          <h1 className="text-orange-500 font-bold text-2xl md:text-4xl tracking-wider flex justify-center md:justify-start items-center gap-2">
             <span className="w-3 h-3 bg-orange-500 rounded-full inline-block animate-pulse"></span>
             SUNPOWER CAPITAL
           </h1>
           <p className={`${subText} text-sm md:text-base mt-1`}>
             Tablero de Control Interactivo - Indicadores Clave de Desempeño
           </p>
-          <div className="h-0.5 w-full max-w-4xl mx-auto bg-gradient-to-r from-blue-500 via-purple-500 to-blue-500 mt-4 opacity-50"></div>
         </div>
         
-        {/* Controles Superiores */}
-        <div className="absolute top-4 right-4 flex gap-3">
+        {/* Hamburger Menu Button */}
+        <div className="md:hidden">
+          <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <Menu size={24} />
+          </button>
+        </div>
+
+        {/* Desktop Controls */}
+        <div className="hidden md:flex items-center gap-3">
             <button 
                 onClick={toggleTheme}
                 className={`p-2 rounded-full ${darkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-200 hover:bg-gray-300'} transition-all`}
@@ -93,6 +100,28 @@ const DashboardInteractive = () => {
             </button>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-16 right-4 bg-gray-800 p-4 rounded-lg z-20">
+          <div className="flex flex-col gap-4">
+            <button 
+                onClick={() => { toggleTheme(); setIsMenuOpen(false); }}
+                className={`flex items-center gap-2 p-2 rounded-lg ${darkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-200 hover:bg-gray-300'} transition-all`}
+            >
+                {darkMode ? <Sun size={20} className="text-yellow-400" /> : <Moon size={20} className="text-gray-700" />}
+                Cambiar Tema
+            </button>
+            <button 
+                onClick={() => { setIsModalOpen(true); setIsMenuOpen(false); }}
+                className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-sm font-semibold shadow-lg shadow-blue-500/20 transition-all"
+            >
+                <PlusCircle size={16} /> Agregar Medición
+            </button>
+          </div>
+        </div>
+      )}
+
 
       {/* --- KPI CARDS SUPERIORES --- */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
